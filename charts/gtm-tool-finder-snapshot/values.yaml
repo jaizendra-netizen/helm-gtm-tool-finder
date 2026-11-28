@@ -1,0 +1,29 @@
+# Schedule of the snapshot job (cron syntax, UTC).
+schedule: "17 3 * * *"
+
+# Name of the ConfigMap that receives directory.json, count and updated.
+configMapName: gtm-tool-directory
+
+# Optional: limit the snapshot to one kind (tool, category, comparison or glossary). Empty = everything.
+kind: ""
+
+# Base URL of the GTM Tool Finder API.
+api: https://gtm-tool-finder-api.jaizendra.workers.dev
+
+image:
+  repository: python
+  tag: 3.12-alpine
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: ""
+
+successfulJobsHistoryLimit: 1
+failedJobsHistoryLimit: 2
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi

@@ -1,0 +1,38 @@
+{{- if .Values.serviceAccount.create }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "gtm-snapshot.serviceAccountName" . }}
+  labels:
+    {{- include "gtm-snapshot.labels" . | nindent 4 }}
+---
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "gtm-snapshot.fullname" . }}
+  labels:
+    {{- include "gtm-snapshot.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: [{{ .Values.configMapName | quote }}]
+    verbs: ["get", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "gtm-snapshot.fullname" . }}
+  labels:
+    {{- include "gtm-snapshot.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "gtm-snapshot.fullname" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "gtm-snapshot.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}

@@ -1,0 +1,30 @@
+apiVersion: v2
+name: gtm-tool-finder-snapshot
+description: A CronJob that keeps a ConfigMap up to date with the public OneGTMLab GTM tool directory (tool reviews, comparisons and glossary), read from the free GTM Tool Finder API.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.25.0-0"
+home: https://www.onegtmlab.dev/tool-directory
+icon: https://raw.githubusercontent.com/jaizendra-netizen/helm-gtm-tool-finder/main/icon.png
+keywords:
+  - gtm
+  - sales
+  - directory
+  - api-client
+  - cronjob
+sources:
+  - https://github.com/jaizendra-netizen/helm-gtm-tool-finder
+maintainers:
+  - name: Jainendra Ojha
+    url: https://www.onegtmlab.dev
+annotations:
+  artifacthub.io/license: MIT
+  artifacthub.io/links: |
+    - name: OneGTMLab GTM tool directory
+      url: https://www.onegtmlab.dev/tool-directory
+    - name: GTM Tool Finder API
+      url: https://gtm-tool-finder-api.jaizendra.workers.dev
+    - name: source
+      url: https://github.com/jaizendra-netizen/helm-gtm-tool-finder
+  artifacthub.io/category: integration-delivery

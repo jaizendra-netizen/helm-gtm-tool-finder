@@ -1,0 +1,4 @@
+The directory snapshot job runs on "{{ .Values.schedule }}" and writes the ConfigMap "{{ .Values.configMapName }}" in namespace {{ .Release.Namespace }}.
+Run it now:  kubectl -n {{ .Release.Namespace }} create job --from=cronjob/{{ include "gtm-snapshot.fullname" . }} snapshot-now
+Read it:     kubectl -n {{ .Release.Namespace }} get configmap {{ .Values.configMapName }} -o jsonpath='{.data.count}'
+Directory:   https://www.onegtmlab.dev/tool-directory
